@@ -91,7 +91,7 @@ h3.blk{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--
 .roster .pick{display:inline-block;background:var(--acc);color:#fff;border-radius:6px;padding:2px 8px;font-size:14px;margin-left:6px}
 
 </style></head><body>
-<header><span id="hdr"><b>Cocos community survey</b> · v16-offline · build 02b001</span><span><span id="cnt"></span> <a href="#" id="langTag" class="langtag">EN</a> <a href="#" id="hdrAdmin">Interviewer</a></span></header>
+<header><span id="hdr"><b>Cocos community survey</b> · v16-offline · build 4f3502</span><span><span id="cnt"></span> <a href="#" id="langTag" class="langtag">EN</a> <a href="#" id="hdrAdmin">Interviewer</a></span></header>
 <main id="main"></main>
 <div class="nav" id="nav"><button class="sec" id="back">Back</button><span style="flex:1"></span><button class="warn" id="endEarly">End early</button><button id="next">Next</button></div>
 <script>
@@ -226,8 +226,8 @@ function renderHouse(main, id){
   const seg=(name,opts,cur)=>`<div class="seg" data-seg="${name}">${opts.map(([v,l])=>`<button class="${cur===v?"on":""}" data-v="${v}">${l}</button>`).join("")}</div>`;
   const persist=()=>{ const hh0=loadHH(); hh0.houses[id]=touch(rec); saveHH(hh0); scheduleSync(); };
   const computeSel=()=>{ const before=JSON.stringify([rec.adults||[],rec.rank]);
-    if(rec.occupied==="Y" && rec.men!=="" && rec.women!=="") syncAdults(rec); else rec.adults=rec.adults||[];
-    const sel=selection(rec); if(rec.adults.length){ rec.rank = sel.complete ? sel.rank : ""; }
+    if(s!=="done" && rec.occupied==="Y" && rec.men!=="" && rec.women!=="") syncAdults(rec); else rec.adults=rec.adults||[];
+    const sel=selection(rec); if(s!=="done" && rec.adults.length && sel.complete){ rec.rank = sel.rank; }
     if(JSON.stringify([rec.adults,rec.rank])!==before) persist();
     return sel; };
   let sel=computeSel();
